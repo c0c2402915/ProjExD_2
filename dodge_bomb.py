@@ -31,16 +31,16 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
 
 def gameover(screen: pg.Surface) -> None:
     screen = pg.display.set_mode((WIDTH, HEIGHT))
-    bk_img = pg.Surface(WIDTH,HEIGHT) #背景
-    pg.draw.rect(bk_img,(0,0,0),(screen,WIDTH,HEIGHT)) #背景黒
-    bk_img.set_alpha(200) #透明
-    screen.blit(bk_img,[WIDTH,HEIGHT])
+    bg_img = pg.Surface(WIDTH,HEIGHT) #背景
+    pg.draw.rect(bg_img,(0,0,0),(screen,WIDTH,HEIGHT)) #背景黒
+    bg_img.set_alpha(200) #透明
+    screen.blit(bg_img,[WIDTH,HEIGHT])
     fonto = pg.font.Font(None, 80)
     txt = fonto.render("GameOver",True,(255,255,255))
     screen.blit(txt,[400,300])
     kk2_img = pg.transform.rotozoom(pg.image.load("fig/8.png"), 0, 0.9)
     screen.blit(kk2_img,[500,400])
-    
+
     pg.display.update()
     pg.time.sleep(5)
     return screen
